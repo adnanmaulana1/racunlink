@@ -1,0 +1,98 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Ringkasan{% endblock %}
+{% block title %}Ringkasan{% endblock %}
+{% block dash_header %}
+<h1 class="text-xl md:text-2xl font-bold text-gray-900">Ringkasan</h1>
+<p class="text-[14px] text-gray-500 mt-0.5">Halo {{ sf.display_name }}! Ini performa etalasemu.</p>
+{% endblock %}
+{% block dash_content %}
+{% set store_url = request.host_url.rstrip('/') + '/' + sf.username %}
+<div class="card p-5 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex-1 min-w-0">
+            <p class="text-[13px] font-medium text-gray-400 uppercase tracking-wide mb-1">Link Etalase</p>
+            <p class="font-semibold text-gray-800 truncate text-[15px]">{{ store_url }}</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+            <button onclick="copyStoreUrl('{{ store_url }}')" id="copy-link-btn" class="btn-primary flex-1 sm:flex-none text-[14px]">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                <span>Copy Link</span>
+            </button>
+            <a href="{{ url_for('public_storefront', username=sf.username) }}" target="_blank" class="btn-secondary flex-1 sm:flex-none text-[14px]">Lihat Etalase</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-6">
+    <div class="card p-4 md:p-5">
+        <p class="text-[13px] text-gray-400 font-medium mb-1">Store Views</p>
+        <p class="text-2xl md:text-3xl font-bold text-gray-900">{{ data.views }}</p>
+    </div>
+    <div class="card p-4 md:p-5">
+        <p class="text-[13px] text-gray-400 font-medium mb-1">Product Clicks</p>
+        <p class="text-2xl md:text-3xl font-bold text-gray-900">{{ data.clicks }}</p>
+    </div>
+    <div class="card p-4 md:p-5 col-span-2 md:col-span-1">
+        <p class="text-[13px] text-gray-400 font-medium mb-1">CTR</p>
+        <p class="text-2xl md:text-3xl font-bold text-gray-900">{{ data.ctr }}<span class="text-[15px] font-medium text-gray-400">%</span></p>
+    </div>
+</div>
+
+<div class="card p-5">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold text-gray-900">Produk Teratas</h2>
+        <a href="{{ url_for('dashboard_analytics') }}" class="text-[14px] text-brand-600 font-medium hover:underline">Lihat Analytics</a>
+    </div>
+    {% if data.top_products %}
+    <div class="space-y-3">
+        {% for product, clicks in data.top_products %}
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-[14px] font-bold text-brand-600 shrink-0">{{ loop.index }}</div>
+            <div class="flex-1 min-w-0">
+                <p class="font-medium text-[14px] truncate text-gray-800">{{ product.name }}</p>
+                <p class="text-[13px] text-gray-400">{{ clicks }} klik</p>
+            </div>
+            <div class="w-24 h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full" style="width: {{ (clicks / data.top_products[0][1] * 100) if data.top_products[0][1] else 0 }}%"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-10">
+        <div class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <p class="font-medium text-gray-700 mb-1">Belum ada klik</p>
+        <p class="text-[14px] text-gray-400 mb-4">Bagikan link etalasemu dan lihat produk mana yang paling laris.</p>
+        <a href="{{ url_for('product_new') }}" class="btn-primary text-[14px]">Tambah Produk</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function copyStoreUrl(url) {
+    const btn = document.getElementById('copy-link-btn');
+    const label = btn.querySelector('span');
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url);
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+    }
+    label.textContent = 'Copied!';
+    btn.classList.remove('bg-brand-600');
+    btn.classList.add('bg-emerald-600');
+    setTimeout(() => {
+        label.textContent = 'Copy Link';
+        btn.classList.add('bg-brand-600');
+        btn.classList.remove('bg-emerald-600');
+    }, 2000);
+}
+</script>
+{% endblock %}

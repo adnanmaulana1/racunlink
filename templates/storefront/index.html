@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ storefront.display_name }} — RacunLink{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-white">
+    <div class="max-w-[680px] mx-auto px-5 pb-10">
+
+        <!-- Header -->
+        <div class="pt-8 md:pt-10 pb-5">
+            <div class="flex items-center gap-4">
+                <div class="w-[60px] h-[60px] rounded-full bg-brand-600 flex items-center justify-center text-white text-xl font-bold shrink-0">
+                    {{ storefront.display_name[0]|upper if storefront.display_name else 'R' }}
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-lg md:text-xl text-gray-900 leading-tight truncate">{{ storefront.display_name }}</h1>
+                    <p class="text-brand-600 font-medium text-sm mt-0.5">@{{ storefront.username }}</p>
+                    {% if storefront.primary_category %}
+                    <span class="inline-flex mt-1.5 px-2.5 py-0.5 bg-brand-100 text-brand-700 rounded-full text-[13px] font-medium">
+                        {{ storefront.primary_category }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% if storefront.bio %}
+            <p class="text-[14px] md:text-[15px] text-gray-500 mt-4 leading-relaxed">{{ storefront.bio }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Search -->
+        <div class="relative mb-4">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="product-search" type="text" placeholder="Cari produk..."
+                   class="w-full pl-10 pr-4 h-[46px] bg-gray-100 rounded-xl text-[15px] text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+        </div>
+
+        <!-- Collection chips -->
+        {% if collections %}
+        <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-1 mb-5 -mx-5 px-5">
+            <button data-collection=""
+                    class="collection-chip chip shrink-0 bg-brand-600 text-white !py-2">
+                Semua
+            </button>
+            {% for c in collections %}
+            <button data-collection="{{ c.slug }}"
+                    class="collection-chip chip chip-inactive shrink-0 !py-2">
+                {{ c.name }}
+            </button>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Product grid -->
+        <div id="product-grid" class="grid grid-cols-2 gap-3">
+            {% for product in products %}
+            <div class="product-card" data-name="{{ product.name|lower }}" data-collection="{{ product.collection.slug if product.collection else '' }}">
+                <div class="bg-white rounded-[14px] border border-gray-200 overflow-hidden flex flex-col h-full">
+                    <div class="aspect-square bg-gray-50 overflow-hidden">
+                        {% if product.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" alt="{{ product.name }}" loading="lazy" class="w-full h-full object-cover">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-brand-50">
+                            <svg class="w-12 h-12 text-brand-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="p-3 flex flex-col flex-1">
+                        <h3 class="text-[14px] font-semibold text-gray-800 leading-snug line-clamp-2">{{ product.name }}</h3>
+                        <div class="mt-1.5">
+                            {% if product.price %}
+                            <p class="text-[14px] md:text-[15px] font-bold text-gray-900">{{ product.price }}</p>
+                            {% if product.old_price %}<p class="text-[12px] text-gray-400 line-through">{{ product.old_price }}</p>{% endif %}
+                            {% else %}
+                            <p class="text-[13px] text-gray-400">Cek harga</p>
+                            {% endif %}
+                        </div>
+                        <a href="{{ url_for('go', public_id=product.public_id) }}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-auto pt-2.5 inline-flex items-center justify-center w-full h-[36px] bg-brand-600 text-white text-[13px] font-bold rounded-[10px] hover:bg-brand-700 transition-colors">
+                            {{ product.cta_text }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-16">
+            <div class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <p class="font-medium text-gray-700">Produk tidak ditemukan</p>
+            <p class="text-[14px] text-gray-400 mt-1">Coba kata kunci atau koleksi lain.</p>
+        </div>
+
+        <p class="text-center text-[13px] text-gray-300 mt-10">Powered by RacunLink</p>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/storefront.js') }}"></script>
+{% endblock %}

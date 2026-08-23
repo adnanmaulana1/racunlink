@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{% block title %}RacunLink — Satu Link untuk Semua Produk Affiliate-mu{% endblock %}
+{% block content %}
+<!-- ===== Header ===== -->
+<nav class="sticky top-0 z-40 bg-white border-b border-gray-200">
+    <div class="container-site h-16 md:h-[72px] flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5">
+            <span class="brand-mark">R</span>
+            <span class="text-lg font-extrabold tracking-tight text-gray-900">RacunLink</span>
+        </a>
+        <div class="flex items-center gap-1.5 md:gap-3">
+            <a href="{{ url_for('login') }}"
+               class="inline-flex items-center justify-center h-10 px-4 text-sm font-semibold text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-[10px] transition-colors">
+                Masuk
+            </a>
+            <a href="{{ url_for('register') }}"
+               class="inline-flex items-center justify-center h-10 px-[18px] bg-brand-600 text-white text-sm font-semibold rounded-[10px] hover:bg-brand-700 transition-colors shadow-sm">
+                Mulai Gratis
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ===== Hero ===== -->
+    <section class="bg-white">
+        <div class="container-site pt-10 md:pt-[72px] pb-16 md:pb-16">
+            <div class="grid lg:grid-cols-9 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-4 max-w-[480px]">
+                    <h1 class="text-[38px] min-[375px]:text-[42px] leading-[0.98] tracking-[-0.04em] md:text-[52px] lg:text-[60px] lg:tracking-[-0.045em] font-extrabold text-gray-900">
+                        Satu link.<br>
+                        <span class="text-brand-600">Semua produk</span><br>
+                        affiliate-mu.
+                    </h1>
+                    <p class="mt-6 text-[15px] md:text-[16px] leading-[1.6] text-gray-500 max-w-[440px]">
+                        Bikin etalase produk, bagikan satu link, dan lihat produk mana yang paling bikin orang klik.
+                    </p>
+                    <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a href="{{ url_for('register') }}"
+                           class="inline-flex items-center justify-center gap-2 h-[50px] px-7 bg-brand-600 text-white font-bold text-[15px] rounded-xl hover:bg-brand-700 shadow-sm hover:shadow-md transition-all">
+                            Buat Etalase Gratis
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="#contoh"
+                           class="group inline-flex items-center justify-center gap-2 h-12 px-6 bg-white text-gray-700 font-semibold text-[15px] rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all">
+                            Lihat Contoh
+                            <svg class="w-4 h-4 text-gray-400 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6l6 6 6-6"/></svg>
+                        </a>
+                    </div>
+                    <p class="mt-4 text-[13px] text-gray-400">Gratis &bull; Setup kurang dari 2 menit</p>
+                </div>
+
+                <div class="lg:col-span-5" id="contoh">
+                    <div class="relative mx-auto max-w-[420px]">
+                        <!-- subtle decorative accents -->
+                        <div class="hidden md:block absolute -top-4 -left-6 w-12 h-12 rounded-xl bg-brand-100 -z-10"></div>
+                        <div class="hidden md:block absolute -bottom-6 -right-4 w-8 h-8 rounded-lg bg-brand-100 -z-10"></div>
+
+                        <div class="bg-white rounded-[20px] border border-gray-200 shadow-[0_20px_50px_rgba(15,23,42,0.08)] overflow-hidden">
+                            <!-- browser top bar -->
+                            <div class="flex items-center gap-3 px-4 py-3 bg-gray-50 border-b border-gray-100">
+                                <div class="flex gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                                </div>
+                                <div class="flex-1 bg-white border border-gray-200 rounded-full px-3 py-1 text-center">
+                                    <span class="text-xs text-gray-500">racunlink.id</span><span class="text-xs font-semibold text-brand-600">/dapurhemat</span>
+                                </div>
+                            </div>
+                            <!-- storefront header -->
+                            <div class="px-4 pt-6 pb-4">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-[60px] h-[60px] rounded-full bg-brand-600 flex items-center justify-center text-white text-xl font-bold shrink-0">D</div>
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-lg text-gray-900 leading-tight">Dapur Hemat</p>
+                                        <p class="text-brand-600 font-semibold text-sm mt-0.5">@dapurhemat</p>
+                                    </div>
+                                </div>
+                                <p class="text-[14px] text-gray-500 mt-4 leading-relaxed">Barang dapur yang kepake beneran ✨</p>
+                            </div>
+                            <!-- search -->
+                            <div class="px-4">
+                                <div class="flex items-center gap-2.5 bg-gray-100 rounded-xl px-3.5 h-[44px] mb-4">
+                                    <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                                    <span class="text-sm text-gray-400">Cari produk...</span>
+                                </div>
+                            </div>
+                            <!-- chips -->
+                            <div class="px-4 flex gap-2 overflow-hidden">
+                                <span class="chip shrink-0 bg-brand-600 text-white !py-2 !px-4">Semua</span>
+                                <span class="chip chip-inactive shrink-0 !py-2 !px-4">Dapur</span>
+                                <span class="chip chip-inactive shrink-0 !py-2 !px-4">Viral</span>
+                                <span class="chip chip-inactive shrink-0 !py-2 !px-4">Alat Masak</span>
+                            </div>
+                            <!-- product grid -->
+                            <div class="p-4 grid grid-cols-2 gap-3">
+                                <!-- Lap Microfiber -->
+                                <div class="bg-white rounded-[14px] border border-gray-200 overflow-hidden flex flex-col">
+                                    <div class="aspect-square bg-brand-100/60 flex items-center justify-center">
+                                        <svg class="w-20 h-20 text-brand-600" viewBox="0 0 64 64" fill="none">
+                                            <rect x="12" y="18" width="40" height="10" rx="3" fill="#EDE9FE" stroke="#A78BFA" stroke-width="2"/>
+                                            <rect x="12" y="30" width="40" height="10" rx="3" fill="#DDD6FE" stroke="#A78BFA" stroke-width="2"/>
+                                            <rect x="12" y="42" width="40" height="10" rx="3" fill="#C4B5FD" stroke="#A78BFA" stroke-width="2"/>
+                                            <path d="M22 18v34M34 18v34" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                        </svg>
+                                    </div>
+                                    <div class="p-3 flex flex-col flex-1">
+                                        <p class="text-[13px] font-semibold text-gray-800 truncate">Lap Microfiber</p>
+                                        <p class="text-[14px] font-bold text-gray-900 mt-0.5">Rp19.900</p>
+                                        <div class="mt-auto pt-2.5">
+                                            <span class="inline-flex items-center justify-center w-full h-9 bg-brand-600 text-white text-[13px] font-bold rounded-[10px]">Cek →</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Rak Bumbu Mini -->
+                                <div class="bg-white rounded-[14px] border border-gray-200 overflow-hidden flex flex-col">
+                                    <div class="aspect-square bg-amber-50 flex items-center justify-center">
+                                        <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+                                            <rect x="10" y="16" width="44" height="6" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                                            <rect x="10" y="42" width="44" height="6" rx="2" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                                            <line x1="14" y1="22" x2="14" y2="42" stroke="#F59E0B" stroke-width="2"/>
+                                            <line x1="50" y1="22" x2="50" y2="42" stroke="#F59E0B" stroke-width="2"/>
+                                            <rect x="20" y="26" width="9" height="14" rx="2" fill="#FDBA74"/>
+                                            <rect x="33" y="26" width="9" height="14" rx="2" fill="#FCD34D"/>
+                                            <rect x="27" y="52" width="9" height="8" rx="2" fill="#FDE68A"/>
+                                        </svg>
+                                    </div>
+                                    <div class="p-3 flex flex-col flex-1">
+                                        <p class="text-[13px] font-semibold text-gray-800 truncate">Rak Bumbu Mini</p>
+                                        <p class="text-[14px] font-bold text-gray-900 mt-0.5">Rp32.000</p>
+                                        <div class="mt-auto pt-2.5">
+                                            <span class="inline-flex items-center justify-center w-full h-9 bg-brand-600 text-white text-[13px] font-bold rounded-[10px]">Cek →</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Chopper Mini -->
+                                <div class="bg-white rounded-[14px] border border-gray-200 overflow-hidden flex flex-col">
+                                    <div class="aspect-square bg-emerald-50 flex items-center justify-center">
+                                        <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+                                            <path d="M14 36a18 18 0 0136 0v4H14v-4z" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+                                            <rect x="26" y="20" width="12" height="8" rx="3" fill="#34D399"/>
+                                            <path d="M30 20l-3-6a2 2 0 012.6-2.6L35 14l-2 6" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5"/>
+                                            <rect x="22" y="38" width="20" height="5" rx="2" fill="#10B981"/>
+                                            <path d="M32 24v8" stroke="#10B981" stroke-width="1.5"/>
+                                        </svg>
+                                    </div>
+                                    <div class="p-3 flex flex-col flex-1">
+                                        <p class="text-[13px] font-semibold text-gray-800 truncate">Chopper Mini</p>
+                                        <p class="text-[14px] font-bold text-gray-900 mt-0.5">Rp45.000</p>
+                                        <div class="mt-auto pt-2.5">
+                                            <span class="inline-flex items-center justify-center w-full h-9 bg-brand-600 text-white text-[13px] font-bold rounded-[10px]">Cek →</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Botol Minum -->
+                                <div class="bg-white rounded-[14px] border border-gray-200 overflow-hidden flex flex-col">
+                                    <div class="aspect-square bg-sky-50 flex items-center justify-center">
+                                        <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+                                            <rect x="27" y="10" width="10" height="6" rx="2" fill="#7DD3FC" stroke="#0EA5E9" stroke-width="1.5"/>
+                                            <path d="M24 18h16v26a8 8 0 01-8 8h0a8 8 0 01-8-8V18z" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="2"/>
+                                            <line x1="24" y1="28" x2="40" y2="28" stroke="#0EA5E9" stroke-width="2"/>
+                                            <line x1="24" y1="34" x2="40" y2="34" stroke="#0EA5E9" stroke-width="2"/>
+                                            <rect x="20" y="14" width="24" height="5" rx="2" fill="#38BDF8"/>
+                                        </svg>
+                                    </div>
+                                    <div class="p-3 flex flex-col flex-1">
+                                        <p class="text-[13px] font-semibold text-gray-800 truncate">Botol Minum</p>
+                                        <p class="text-[14px] font-bold text-gray-900 mt-0.5">Rp29.000</p>
+                                        <div class="mt-auto pt-2.5">
+                                            <span class="inline-flex items-center justify-center w-full h-9 bg-brand-600 text-white text-[13px] font-bold rounded-[10px]">Cek →</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-[13px] text-gray-400 mt-4">Contoh tampilan etalase RacunLink</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Benefit strip ===== -->
+    <section class="bg-white">
+        <div class="container-site pb-16 md:pb-24">
+            <div class="rounded-2xl border border-gray-200 bg-[#F8FAFC] p-6 md:p-8">
+                <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-[15px]">Cepat dibuat</p>
+                            <p class="text-[14px] text-gray-500 mt-1 leading-relaxed">Etalase siap dalam beberapa menit.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-[15px]">Semua jadi satu</p>
+                            <p class="text-[14px] text-gray-500 mt-1 leading-relaxed">Nggak perlu sebar banyak link.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900 text-[15px]">Tahu yang laku</p>
+                            <p class="text-[14px] text-gray-500 mt-1 leading-relaxed">Lihat produk yang paling sering diklik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Problem → Solution ===== -->
+    <section class="bg-[#F8FAFC] py-16 md:py-24">
+        <div class="container-site">
+            <h2 class="text-[28px] md:text-[32px] lg:text-[40px] leading-[1.1] lg:leading-[1.05] font-bold tracking-tight text-gray-900 text-center">
+                Link affiliate masih berantakan?
+            </h2>
+            <div class="mt-12 grid md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-8">
+                <!-- BEFORE -->
+                <div class="bg-white rounded-2xl border border-rose-100 p-6">
+                    <p class="text-[13px] font-bold text-rose-500 uppercase tracking-wider mb-5">Sebelum</p>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2.5 bg-rose-50/50 border border-dashed border-rose-200 rounded-xl px-4 py-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                            <span class="text-[14px] text-gray-400 font-medium">Shopee link</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-rose-50/50 border border-dashed border-rose-200 rounded-xl px-4 py-3 md:ml-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                            <span class="text-[14px] text-gray-400 font-medium">TikTok Shop link</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-rose-50/50 border border-dashed border-rose-200 rounded-xl px-4 py-3 md:ml-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                            <span class="text-[14px] text-gray-400 font-medium">Produk A</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-rose-50/50 border border-dashed border-rose-200 rounded-xl px-4 py-3 md:ml-9">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                            <span class="text-[14px] text-gray-400 font-medium">Produk B</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-rose-50/50 border border-dashed border-rose-200 rounded-xl px-4 py-3 md:ml-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                            <span class="text-[14px] text-gray-400 font-medium">Produk C</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- TRANSITION -->
+                <div class="flex md:flex-col items-center justify-center">
+                    <div class="hidden md:flex w-12 h-12 rounded-full bg-brand-100 items-center justify-center">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                    </div>
+                    <div class="md:hidden w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6l6 6 6-6"/></svg>
+                    </div>
+                </div>
+                <!-- AFTER -->
+                <div class="bg-white rounded-2xl border border-emerald-200 p-6">
+                    <p class="text-[13px] font-bold text-emerald-600 uppercase tracking-wider mb-5">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                            Pakai RacunLink
+                        </span>
+                    </p>
+                    <div class="inline-flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 mb-4">
+                        <span class="w-2 h-2 rounded-sm bg-emerald-500"></span>
+                        <span class="text-[15px] font-bold text-gray-900">racunlink.id</span><span class="text-[15px] font-semibold text-brand-600">/dapurhemat</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 text-brand-700 rounded-full text-[13px] font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                            Lap Microfiber
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-[13px] font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="4" rx="1"/><rect x="4" y="14" width="16" height="4" rx="1"/></svg>
+                            Rak Bumbu Mini
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-[13px] font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0l-3-3m3 3l3-3M4 16h16l-1.5 4.5a2 2 0 01-2 1.5h-9a2 2 0 01-2-1.5L4 16z"/></svg>
+                            Chopper Mini
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 text-sky-700 rounded-full text-[13px] font-medium">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v2h-4z"/><path d="M9 7h6v11a3 3 0 01-3 3h0a3 3 0 01-3-3V7z"/></svg>
+                            Botol Minum
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-[15px] md:text-base text-gray-600 mt-10 max-w-xl mx-auto">
+                Satu link di bio. Semua rekomendasi produk ada di dalamnya.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="bg-white py-16 md:py-24">
+        <div class="container-site">
+            <h2 class="text-[28px] md:text-[32px] lg:text-[40px] leading-[1.1] lg:leading-[1.05] font-bold tracking-tight text-gray-900">
+                Mulai jualan lebih rapi dalam 3 langkah
+            </h2>
+            <div class="mt-12 grid md:grid-cols-3 gap-10 md:gap-8">
+                <div class="relative flex md:block items-start gap-5">
+                    <div class="hidden md:block absolute top-6 left-[40px] right-[-50px] border-t-2 border-dotted border-gray-200"></div>
+                    <div class="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center text-[15px] font-bold shrink-0 shadow-sm">01</div>
+                    <div class="md:mt-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center mb-3">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-gray-900">Buat etalase</h3>
+                        <p class="text-[15px] text-gray-500 mt-1.5 leading-[1.6]">Pilih username dan buat halamanmu.</p>
+                    </div>
+                </div>
+                <div class="relative flex md:block items-start gap-5">
+                    <div class="hidden md:block absolute top-6 left-[40px] right-[-50px] border-t-2 border-dotted border-gray-200"></div>
+                    <div class="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center text-[15px] font-bold shrink-0 shadow-sm">02</div>
+                    <div class="md:mt-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center mb-3">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-gray-900">Masukkan produk</h3>
+                        <p class="text-[15px] text-gray-500 mt-1.5 leading-[1.6]">Tambahkan link affiliate dan kelompokkan produk.</p>
+                    </div>
+                </div>
+                <div class="relative flex md:block items-start gap-5">
+                    <div class="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center text-[15px] font-bold shrink-0 shadow-sm">03</div>
+                    <div class="md:mt-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center mb-3">
+                            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        </div>
+                        <h3 class="text-[17px] font-bold text-gray-900">Bagikan &amp; pantau</h3>
+                        <p class="text-[15px] text-gray-500 mt-1.5 leading-[1.6]">Taruh RacunLink di bio dan lihat produk yang paling banyak diklik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Analytics showcase ===== -->
+    <section class="bg-[#FAF8FF] py-16 md:py-24">
+        <div class="container-site">
+            <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-2">
+                    <h2 class="text-[28px] md:text-[32px] lg:text-[40px] leading-[1.1] lg:leading-[1.05] font-bold tracking-tight text-gray-900">
+                        Jangan cuma sebar link.<br>
+                        <span class="text-brand-600">Lihat apa yang benar-benar diklik.</span>
+                    </h2>
+                    <p class="mt-5 text-[15px] md:text-[16px] leading-[1.6] text-gray-500 max-w-[420px]">
+                        RacunLink mencatat kunjungan dan klik, jadi kamu tahu produk mana yang paling menarik perhatian.
+                    </p>
+                </div>
+                <div class="lg:col-span-3">
+                    <p class="text-[13px] font-bold text-gray-400 uppercase tracking-wider mb-3">CONTOH ANALYTICS</p>
+                    <div class="bg-white rounded-[20px] border border-gray-200 shadow-[0_20px_50px_rgba(15,23,42,0.08)] p-6 md:p-7">
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="rounded-xl bg-[#F8FAFC] p-4">
+                                <p class="text-[13px] text-gray-500 font-medium">Store Views</p>
+                                <div class="flex items-end justify-between mt-1 gap-1">
+                                    <p class="text-xl md:text-2xl font-bold text-gray-900">1.284</p>
+                                    <svg class="w-10 h-6 text-brand-400" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 20c4-2 6-10 10-8s5 6 9 2 8-8 13-6"/></svg>
+                                </div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] p-4">
+                                <p class="text-[13px] text-gray-500 font-medium">Product Clicks</p>
+                                <div class="flex items-end justify-between mt-1 gap-1">
+                                    <p class="text-xl md:text-2xl font-bold text-gray-900">341</p>
+                                    <svg class="w-10 h-6 text-brand-400" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 18c4-1 6-8 10-6s5 4 9 1 8-7 13-4"/></svg>
+                                </div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] p-4">
+                                <p class="text-[13px] text-gray-500 font-medium">CTR</p>
+                                <div class="flex items-end justify-between mt-1 gap-1">
+                                    <p class="text-xl md:text-2xl font-bold text-gray-900">26,6%</p>
+                                    <svg class="w-10 h-6 text-brand-400" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 22c4-3 6-12 10-9s5 4 9 0 8-5 13-8"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <p class="text-[13px] font-semibold text-gray-500 uppercase tracking-wide mb-4">Produk Teratas</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-md bg-brand-50 flex items-center justify-center text-[13px] font-bold text-brand-600">1</span>
+                                            <span class="text-[14px] font-medium text-gray-800">Lap Microfiber</span>
+                                        </div>
+                                        <span class="text-[13px] font-medium text-gray-500">142 klik</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-600 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-md bg-brand-50 flex items-center justify-center text-[13px] font-bold text-brand-600">2</span>
+                                            <span class="text-[14px] font-medium text-gray-800">Chopper Mini</span>
+                                        </div>
+                                        <span class="text-[13px] font-medium text-gray-500">91 klik</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-600 rounded-full" style="width: 64%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-6 h-6 rounded-md bg-brand-50 flex items-center justify-center text-[13px] font-bold text-brand-600">3</span>
+                                            <span class="text-[14px] font-medium text-gray-800">Rak Bumbu</span>
+                                        </div>
+                                        <span class="text-[13px] font-medium text-gray-500">53 klik</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-600 rounded-full" style="width: 37%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[13px] text-gray-400 mt-3">Contoh tampilan dashboard — bukan data statistik nyata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="bg-white py-16 md:py-24">
+        <div class="container-site">
+            <div class="relative bg-brand-700 rounded-[24px] px-6 py-14 md:py-20 text-center overflow-hidden">
+                <div class="absolute -top-8 -left-8 w-32 h-32 rounded-full bg-white/5"></div>
+                <div class="absolute -bottom-12 -right-10 w-40 h-40 rounded-full bg-white/5"></div>
+                <div class="relative max-w-xl mx-auto">
+                    <h2 class="text-[28px] md:text-[32px] lg:text-[40px] leading-[1.1] lg:leading-[1.05] font-bold tracking-tight text-white">
+                        Siap bikin etalase affiliate-mu?
+                    </h2>
+                    <p class="mt-4 text-[15px] md:text-[16px] leading-[1.6] text-brand-100 max-w-md mx-auto">
+                        Buat akun, masukin produk, dan bagikan satu link ke semua calon pembeli.
+                    </p>
+                    <div class="mt-8 flex justify-center">
+                        <a href="{{ url_for('register') }}"
+                           class="inline-flex items-center justify-center gap-2 h-[52px] px-8 bg-white text-brand-700 font-bold text-[15px] rounded-xl hover:bg-brand-50 shadow-md transition-all">
+                            Buat Etalase Gratis
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                        </a>
+                    </div>
+                    <p class="mt-4 text-[13px] text-brand-200">Gratis untuk mulai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="bg-white border-t border-gray-200">
+    <div class="container-site py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+            <span class="brand-mark !w-6 !h-6 !text-sm">R</span>
+            <span class="text-[15px] font-bold text-gray-900">RacunLink</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="{{ url_for('login') }}" class="text-[14px] text-gray-500 hover:text-gray-900 transition-colors">Masuk</a>
+            <a href="{{ url_for('register') }}" class="text-[14px] text-gray-500 hover:text-gray-900 transition-colors">Daftar</a>
+        </div>
+        <span class="text-[13px] text-gray-400">&copy; 2026 RacunLink</span>
+    </div>
+</footer>
+{% endblock %}

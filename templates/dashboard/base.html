@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{% block dash_title %}Dashboard{% endblock %} — RacunLink{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-[#F8FAFC] md:flex">
+    <!-- Sidebar (desktop) -->
+    <aside class="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 bg-white border-r border-gray-200 z-30">
+        <div class="px-5 h-[72px] flex items-center justify-between border-b border-gray-100">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2.5">
+                <span class="brand-mark">R</span>
+                <span class="text-lg font-extrabold tracking-tight text-gray-900">RacunLink</span>
+            </a>
+        </div>
+        <div class="px-5 py-4 border-b border-gray-100">
+            <p class="text-[13px] font-semibold text-gray-900 truncate">{{ current_user.storefront.display_name }}</p>
+            <p class="text-[13px] text-gray-400 mt-0.5">@{{ current_user.storefront.username }}</p>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            {% set nav_items = [
+                ('dashboard', 'Ringkasan', '/dashboard'),
+                ('products', 'Produk', '/dashboard/products'),
+                ('collections', 'Koleksi', '/dashboard/collections'),
+                ('analytics', 'Analytics', '/dashboard/analytics'),
+            ] %}
+            {% for key, label, href in nav_items %}
+            {% set is_active = (key == 'dashboard' and request.path == '/dashboard') or (key != 'dashboard' and request.path.startswith(href)) %}
+            <a href="{{ href }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-colors
+                {% if is_active %}bg-brand-100 text-brand-700
+                {% else %}text-gray-600 hover:bg-gray-100{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </nav>
+        <div class="px-3 py-4 border-t border-gray-100 space-y-1">
+            <a href="{{ url_for('public_storefront', username=sf.username) }}" target="_blank" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-gray-600 hover:bg-gray-100 transition-colors">
+                Lihat Etalase
+            </a>
+            <form method="POST" action="{{ url_for('logout') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="w-full text-left">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="md:pl-60 flex-1">
+        <!-- Mobile top bar -->
+        <header class="md:hidden sticky top-0 z-40 bg-white border-b border-gray-200">
+            <div class="px-5 h-16 flex items-center justify-between">
+                <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2">
+                    <span class="brand-mark">R</span>
+                    <span class="text-lg font-extrabold tracking-tight text-gray-900">RacunLink</span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <a href="{{ url_for('public_storefront', username=sf.username) }}" target="_blank" class="btn-secondary !min-h-9 !px-3.5 text-[13px]">Lihat Etalase</a>
+                    <form method="POST" action="{{ url_for('logout') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="w-9 h-9 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="Logout">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <nav class="flex gap-1.5 px-5 pb-3 overflow-x-auto scrollbar-hide">
+                {% for key, label, href in nav_items %}
+                {% set is_active = (key == 'dashboard' and request.path == '/dashboard') or (key != 'dashboard' and request.path.startswith(href)) %}
+                <a href="{{ href }}" class="whitespace-nowrap px-4 py-2 rounded-full text-[14px] font-medium transition-colors
+                    {% if is_active %}bg-brand-600 text-white
+                    {% else %}bg-[#F8FAFC] text-gray-600{% endif %}">
+                    {{ label }}
+                </a>
+                {% endfor %}
+            </nav>
+        </header>
+
+        <main class="p-5 md:p-8">
+            <div class="flex items-center justify-between mb-6 max-w-[1200px]">
+                <div>
+                    {% block dash_header %}{% endblock %}
+                </div>
+            </div>
+            <div class="max-w-[1200px]">
+                {% block dash_content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

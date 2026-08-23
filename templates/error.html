@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — RacunLink{% endblock %}
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+    <div class="text-7xl md:text-8xl font-extrabold text-brand-600 mb-4">{{ code }}</div>
+    <h1 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">{{ message }}</h1>
+    <a href="/" class="btn-primary mt-4">Kembali ke Beranda</a>
+</div>
+{% endblock %}

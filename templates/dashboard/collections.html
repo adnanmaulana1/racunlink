@@ -1,0 +1,61 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Koleksi{% endblock %}
+{% block title %}Koleksi{% endblock %}
+{% block dash_header %}
+<div class="flex items-center justify-between w-full">
+    <div>
+        <h1 class="text-xl md:text-2xl font-bold text-gray-900">Koleksi</h1>
+        <p class="text-[14px] text-gray-500 mt-0.5">Kelompokkan produk supaya etalase rapi</p>
+    </div>
+    <a href="{{ url_for('collection_new') }}" class="btn-primary !min-h-10 text-[14px]">+ Koleksi Baru</a>
+</div>
+{% endblock %}
+{% block dash_content %}
+{% if collections %}
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    {% for collection in collections %}
+    <div class="card p-5">
+        <div class="flex items-start justify-between mb-2">
+            <div>
+                <h3 class="font-semibold text-[15px] text-gray-900">{{ collection.name }}</h3>
+                <p class="text-[13px] text-gray-400">/{{ collection.slug }} · {{ product_counts.get(collection.id, 0) }} produk</p>
+            </div>
+            <div class="flex gap-1">
+                {% if not loop.first %}
+                <form method="POST" action="{{ url_for('collection_move', collection_id=collection.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="direction" value="up">
+                    <button class="p-1.5 text-gray-300 hover:text-brand-600 rounded-lg" title="Naik">↑</button>
+                </form>
+                {% endif %}
+                {% if not loop.last %}
+                <form method="POST" action="{{ url_for('collection_move', collection_id=collection.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="direction" value="down">
+                    <button class="p-1.5 text-gray-300 hover:text-brand-600 rounded-lg" title="Turun">↓</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        <div class="flex gap-2 mt-3 pt-3 border-t border-gray-100">
+            <a href="{{ url_for('collection_edit', collection_id=collection.id) }}" class="btn-ghost !min-h-9 !px-3 text-[13px]">Edit</a>
+            <form method="POST" action="{{ url_for('collection_delete', collection_id=collection.id) }}"
+                  onsubmit="return confirm('Hapus koleksi &quot;{{ collection.name }}&quot;? Produk di dalamnya tidak ikut terhapus.');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn-ghost !min-h-9 !px-3 text-[13px] text-red-500 hover:bg-red-50">Hapus</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center py-16 px-6">
+    <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </div>
+    <h3 class="font-semibold text-lg text-gray-900 mb-1">Belum ada koleksi</h3>
+    <p class="text-gray-400 text-[14px] mb-6">Buat koleksi seperti "Lagi Viral" atau "Di Bawah 50K" untuk mengelompokkan produkmu.</p>
+    <a href="{{ url_for('collection_new') }}" class="btn-primary text-[14px]">Buat Koleksi Pertama</a>
+</div>
+{% endif %}
+{% endblock %}

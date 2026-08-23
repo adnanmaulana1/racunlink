@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Onboarding — RacunLink{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-5 py-12 bg-white">
+    <div class="w-full max-w-lg">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2.5 mb-3">
+                <span class="brand-mark !w-9 !h-9 !rounded-[10px] !text-lg">R</span>
+                <span class="text-2xl font-extrabold tracking-tight text-gray-900">RacunLink</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Buat Etalase Kamu</h1>
+            <p class="text-gray-500 mt-2 text-[15px]">Beberapa langkah lagi menuju link racun pertamamu</p>
+        </div>
+        <div class="card p-6 md:p-8">
+            <form method="POST" action="{{ url_for('onboarding') }}" class="space-y-5">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div>
+                    <label class="label">Username</label>
+                    <div class="flex items-center border border-gray-300 rounded-xl focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 transition-all overflow-hidden">
+                        <span class="px-3 text-gray-400 text-[14px] bg-gray-50 py-3 border-r border-gray-200">racunlink.id/</span>
+                        <input type="text" name="username" value="{{ username or '' }}" required
+                               class="w-full px-3 py-3 text-[15px] outline-none"
+                               placeholder="namakamu" pattern="[a-z0-9_-]{3,30}" minlength="3" maxlength="30">
+                    </div>
+                    <p class="helper">3-30 karakter, huruf kecil, angka, underscore, hyphen</p>
+                </div>
+                <div>
+                    <label class="label">Nama Tampilan</label>
+                    <input type="text" name="display_name" value="{{ display_name or '' }}" required class="input-field" placeholder="Nana Maulana">
+                </div>
+                <div>
+                    <label class="label">Bio <span class="text-gray-400 font-normal">(opsional)</span></label>
+                    <textarea name="bio" rows="3" class="input-field resize-none" placeholder="Tempat kamu nemu barang-barang bagus...">{{ bio or '' }}</textarea>
+                </div>
+                <div>
+                    <label class="label">Kategori Utama <span class="text-gray-400 font-normal">(opsional)</span></label>
+                    <input type="text" name="primary_category" value="{{ primary_category or '' }}" class="input-field" placeholder="Gadget, Fashion, Kesehatan...">
+                </div>
+                <button type="submit" class="btn-primary w-full !min-h-[48px] text-[15px]">Buat Etalase</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

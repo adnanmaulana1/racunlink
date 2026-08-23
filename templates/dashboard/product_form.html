@@ -1,0 +1,144 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}{{ 'Edit Produk' if product else 'Tambah Produk' }}{% endblock %}
+{% block title %}{{ 'Edit Produk' if product else 'Tambah Produk' }}{% endblock %}
+{% block dash_header %}
+<h1 class="text-xl md:text-2xl font-bold text-gray-900">{{ 'Edit Produk' if product else 'Tambah Produk' }}</h1>
+<p class="text-[14px] text-gray-500 mt-0.5">{{ 'Perbarui detail produk afiliasimu.' if product else 'Isi detail produk afiliasi baru.' }}</p>
+{% endblock %}
+{% block dash_content %}
+{% set d = form_data or (product.__dict__ if product else {}) %}
+<div class="card p-5 md:p-6 max-w-2xl">
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="flex flex-col sm:flex-row gap-6">
+            <div class="shrink-0">
+                <label class="label">Gambar Produk</label>
+                <div class="w-36 h-36 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 overflow-hidden flex items-center justify-center cursor-pointer hover:border-brand-400 transition-colors" id="image-preview-wrap" onclick="document.getElementById('image-input').click()">
+                    {% if product and product.image_filename %}
+                    <img id="image-preview" src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div id="image-placeholder" class="text-center p-4">
+                        <svg class="w-8 h-8 mx-auto mb-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <p class="text-[13px] text-gray-400">Klik untuk upload</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <p class="text-[13px] text-gray-400 mt-1.5 text-center">JPG, PNG, WEBP. Maks 5 MB.</p>
+                <input type="file" name="image" id="image-input" accept=".jpg,.jpeg,.png,.webp" class="hidden">
+                {% if product and product.image_filename %}
+                <p class="text-[13px] text-center mt-1.5">
+                    <label class="text-red-500 cursor-pointer hover:underline">
+                        <input type="checkbox" name="remove_image" value="1" class="mr-1">Hapus gambar
+                    </label>
+                </p>
+                {% endif %}
+            </div>
+            <div class="flex-1 space-y-4 min-w-0">
+                <div>
+                    <label class="label">Nama Produk *</label>
+                    <input type="text" name="name" value="{{ d.get('name') or '' }}" required class="input-field" placeholder="Contoh: Earphone Bluetooth Pro" id="product-name">
+                </div>
+                <div>
+                    <label class="label">Slug</label>
+                    <div class="flex items-center gap-2">
+                        <span class="text-gray-400 text-[14px]">/{{ sf.username }}/</span>
+                        <input type="text" name="slug" value="{{ d.get('slug') or '' }}" class="input-field" placeholder="otomatis-dari-nama" id="product-slug">
+                    </div>
+                    <p class="helper">Otomatis dibuat dari nama. Bisa diedit.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="label">Harga <span class="text-gray-400 font-normal">(opsional)</span></label>
+                <input type="text" name="price" value="{{ d.get('price') or '' }}" class="input-field" placeholder="Rp 149.000">
+            </div>
+            <div>
+                <label class="label">Harga Coret <span class="text-gray-400 font-normal">(opsional)</span></label>
+                <input type="text" name="old_price" value="{{ d.get('old_price') or '' }}" class="input-field" placeholder="Rp 199.000">
+            </div>
+        </div>
+
+        <div>
+            <label class="label">URL Afiliasi *</label>
+            <input type="url" name="affiliate_url" value="{{ d.get('affiliate_url') or '' }}" required class="input-field" placeholder="https://example.com/produk?ref=racunlink">
+            <p class="helper">Hanya http:// dan https:// yang diizinkan.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="label">Teks Tombol</label>
+                <input type="text" name="cta_text" value="{{ d.get('cta_text') or '' }}" class="input-field" placeholder="Beli Sekarang">
+            </div>
+            <div>
+                <label class="label">Urutan</label>
+                <input type="number" name="sort_order" value="{{ d.get('sort_order') or 0 }}" class="input-field" min="0">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="label">Koleksi</label>
+                <select name="collection_id" class="input-field">
+                    <option value="">Tanpa Koleksi</option>
+                    {% for c in collections %}
+                    <option value="{{ c.id }}" {% if d.get('collection_id') == c.id %}selected{% endif %}>{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="label">Status</label>
+                <div class="flex items-center gap-3 pt-2">
+                    <input type="checkbox" name="active" value="1" id="active-checkbox"
+                           class="w-5 h-5 accent-brand-600" {% if d.get('active', true) %}checked{% endif %}>
+                    <label for="active-checkbox" class="text-[14px] text-gray-600">Produk aktif (tampil di etalase)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="btn-primary !min-h-[46px] !px-6 text-[15px]">Simpan Produk</button>
+            <a href="{{ url_for('dashboard_products') }}" class="btn-ghost !min-h-[46px]">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const nameInput = document.getElementById('product-name');
+const slugInput = document.getElementById('product-slug');
+let slugTouched = false;
+slugInput.addEventListener('input', () => slugTouched = true);
+nameInput.addEventListener('input', () => {
+    if (!slugTouched) {
+        slugInput.value = nameInput.value.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+});
+const imageInput = document.getElementById('image-input');
+const preview = document.getElementById('image-preview');
+const placeholder = document.getElementById('image-placeholder');
+const wrap = document.getElementById('image-preview-wrap');
+imageInput.addEventListener('change', () => {
+    const file = imageInput.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+        alert('Ukuran gambar maksimal 5 MB.');
+        imageInput.value = '';
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        if (!preview) {
+            const img = document.createElement('img');
+            img.id = 'image-preview';
+            img.className = 'w-full h-full object-cover';
+            wrap.innerHTML = '';
+            wrap.appendChild(img);
+        }
+        document.getElementById('image-preview').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+</script>
+{% endblock %}
